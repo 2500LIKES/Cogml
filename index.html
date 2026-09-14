@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>ซองอั่งเปา</title>
 
 <style>
@@ -63,6 +64,11 @@ button {
   color: white;
   font-size: 17px;
   font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.98);
 }
 
 .error {
@@ -75,20 +81,26 @@ button {
 <body>
 
 <div class="box">
+
   <div class="icon">🧧</div>
 
   <h1>ซองอั่งเปา</h1>
+
   <p>กรอกรหัสซองเพื่อดำเนินการต่อ</p>
 
   <input
     id="code"
     type="text"
     placeholder="กรอกรหัส"
+    autocomplete="off"
   >
 
-  <button onclick="confirmCode()">ยืนยัน</button>
+  <button onclick="confirmCode()">
+    ยืนยัน
+  </button>
 
   <div id="error" class="error"></div>
+
 </div>
 
 <script>
@@ -99,7 +111,7 @@ function confirmCode() {
   if (code === "5000") {
 
     window.location.href =
-      "https://gift.truemoney.com/campaign/?v=01a09f6eaec67439b820dd681569dd049c";
+      "https://gift.truemoney.com/campaign/?v=01a09f83e2987040e1b49428bfc9e5959fz";
 
   } else {
 
