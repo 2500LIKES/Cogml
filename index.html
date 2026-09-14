@@ -3,77 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>ซองอั่งเปา</title>
+<title>ปริศนาภาษาโบราณ</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#160000,#650000);
+  font-family:Arial,sans-serif;
+  color:#fff;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #160000, #650000);
-  font-family: Arial, sans-serif;
-  color: white;
+.box{
+  width:90%;
+  max-width:400px;
+  padding:28px 22px;
+  background:#181818;
+  border-radius:22px;
+  text-align:center;
+  box-shadow:0 0 30px rgba(255,0,0,.25);
 }
 
-.box {
-  width: 90%;
-  max-width: 380px;
-  padding: 30px 25px;
-  background: #181818;
-  border-radius: 22px;
-  text-align: center;
-  box-shadow: 0 0 30px rgba(255, 0, 0, .25);
+.icon{font-size:60px}
+
+h1{margin:8px 0 12px}
+
+.progress{
+  color:#ffd700;
+  font-weight:bold;
 }
 
-.icon {
-  font-size: 65px;
+.question{
+  font-size:19px;
+  line-height:1.6;
+  margin:20px 0;
 }
 
-h1 {
-  margin: 10px 0;
+button{
+  width:100%;
+  padding:15px;
+  margin-top:10px;
+  border:0;
+  border-radius:12px;
+  background:#292929;
+  color:white;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
 }
 
-p {
-  color: #ccc;
+button:active{
+  transform:scale(.98);
 }
 
-input {
-  width: 100%;
-  padding: 15px;
-  margin: 15px 0;
-  border: none;
-  border-radius: 12px;
-  outline: none;
-  text-align: center;
-  font-size: 18px;
-}
-
-button {
-  width: 100%;
-  padding: 15px;
-  border: none;
-  border-radius: 12px;
-  background: #e00000;
-  color: white;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:active {
-  transform: scale(0.98);
-}
-
-.error {
-  color: #ff5555;
-  margin-top: 12px;
+#message{
+  margin-top:15px;
+  color:#ff7777;
 }
 </style>
 </head>
@@ -82,44 +72,123 @@ button:active {
 
 <div class="box">
 
-  <div class="icon">🧧</div>
+  <div class="icon">🏺</div>
 
-  <h1>ซองอั่งเปา</h1>
+  <h1>ปริศนาภาษาโบราณ</h1>
 
-  <p>กรอกรหัสซองเพื่อดำเนินการต่อ</p>
+  <div class="progress" id="progress">
+    ข้อ 1 / 5
+  </div>
 
-  <input
-    id="code"
-    type="text"
-    placeholder="กรอกรหัส"
-    autocomplete="off"
-  >
+  <div class="question" id="question"></div>
 
-  <button onclick="confirmCode()">
-    ยืนยัน
-  </button>
+  <button id="answerA" onclick="answer(0)"></button>
+  <button id="answerB" onclick="answer(1)"></button>
 
-  <div id="error" class="error"></div>
+  <div id="message"></div>
 
 </div>
 
 <script>
-function confirmCode() {
 
-  const code = document.getElementById("code").value.trim();
+const giftLink =
+"https://gift.truemoney.com/campaign/?v=01a09f9a4c827d2f98710790667aa72a81s";
 
-  if (code === "5000") {
+const questions = [
 
-    window.location.href =
-      "https://gift.truemoney.com/campaign/?v=01a09f83e2987040e1b49428bfc9e5959fz";
+  {
+    question:"คำว่า “วารทัย” ในภาษาของเกมนี้หมายถึงอะไร?",
+    A:"ยามก่อนตะวันขึ้น",
+    B:"ยามหลังตะวันลับ",
+    answer:0
+  },
 
-  } else {
+  {
+    question:"“นฤมิตถ้อย” หมายถึงสิ่งใด?",
+    A:"เรียบเรียงถ้อยคำขึ้นใหม่",
+    B:"ลบถ้อยคำเดิมออก",
+    answer:0
+  },
 
-    document.getElementById("error").textContent =
-      "❌ รหัสไม่ถูกต้อง";
+  {
+    question:"คำว่า “ศิลาวาร” หมายถึงอะไร?",
+    A:"สถานที่แห่งหนึ่ง",
+    B:"เวลาที่ถูกจารึกไว้",
+    answer:1
+  },
+
+  {
+    question:"“อรุณพจน์” ใช้หมายถึงสิ่งใด?",
+    A:"ถ้อยคำแห่งยามรุ่ง",
+    B:"เสียงแห่งยามค่ำ",
+    answer:0
+  },
+
+  {
+    question:"ตามกฎของภาษานี้ คำลงท้าย “ทัย” สื่อถึงสิ่งใด?",
+    A:"ช่วงเวลา",
+    B:"สิ่งของ",
+    answer:0
+  }
+
+];
+
+let current = 0;
+
+function showQuestion(){
+
+  const q = questions[current];
+
+  document.getElementById("progress").textContent =
+    "ข้อ " + (current + 1) + " / 5";
+
+  document.getElementById("question").textContent =
+    q.question;
+
+  document.getElementById("answerA").textContent =
+    "A. " + q.A;
+
+  document.getElementById("answerB").textContent =
+    "B. " + q.B;
+
+  document.getElementById("message").textContent = "";
+}
+
+function answer(choice){
+
+  const q = questions[current];
+
+  if(choice !== q.answer){
+
+    current = 0;
+
+    document.getElementById("message").textContent =
+      "❌ ตอบผิด! เริ่มใหม่จากข้อ 1";
+
+    setTimeout(showQuestion,800);
+
+    return;
+  }
+
+  if(current < questions.length - 1){
+
+    current++;
+    showQuestion();
+
+  }else{
+
+    document.getElementById("message").textContent =
+      "🎉 ตอบถูกครบ 5 ข้อ!";
+
+    setTimeout(function(){
+      window.location.href = giftLink;
+    },1000);
 
   }
 }
+
+showQuestion();
+
 </script>
 
 </body>
